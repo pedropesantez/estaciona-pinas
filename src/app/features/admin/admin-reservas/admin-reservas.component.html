@@ -1,0 +1,75 @@
+<h2>Reservas</h2>
+
+<div class="filtros-admin">
+  <div class="campo">
+    <label for="filtro-fecha">Fecha</label>
+    <input id="filtro-fecha" type="date" #cajaFecha (change)="filtroFecha.set(cajaFecha.value)">
+  </div>
+  <div class="campo">
+    <label for="filtro-estado">Estado</label>
+    <select id="filtro-estado" #cajaEstado (change)="filtroEstado.set(cajaEstado.value)">
+      <option value="">Todos</option>
+      <option value="CONFIRMADA">Confirmada</option>
+      <option value="ATENDIDA">Atendida</option>
+      <option value="CANCELADA">Cancelada</option>
+    </select>
+  </div>
+  <button type="button" class="btn btn-secundario btn-sm" (click)="cargar()">Actualizar</button>
+</div>
+
+@if (cargando()) {
+  <p class="cargando" role="status">Cargando reservas…</p>
+} @else if (visibles().length === 0) {
+  <div class="vacio"><p>No hay reservas que coincidan con el filtro.</p></div>
+} @else {
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <caption class="solo-lectores">Reservas registradas</caption>
+      <thead>
+        <tr>
+          <th scope="col">Fecha</th>
+          <th scope="col">Horario</th>
+          <th scope="col">Cliente</th>
+          <th scope="col">Placa</th>
+          <th scope="col">Plaza</th>
+          <th scope="col">Servicio</th>
+          <th scope="col">Valor</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of visibles(); track r.id) {
+          <tr>
+            <td>{{ fechaCorta(r.inicio) }}</td>
+            <td>{{ horaCorta(r.inicio) }} – {{ horaCorta(r.fin) }}</td>
+            <td>{{ r.clienteNombre }}</td>
+            <td>{{ r.placa }}</td>
+            <td>{{ r.recursoNombre }}</td>
+            <td>{{ r.servicioNombre }}</td>
+            <td>{{ r.precio | currency: 'USD' }}</td>
+            <td><span [class]="'etiqueta estado-' + r.estado.toLowerCase()">{{ etiqueta[r.estado] }}</span></td>
+            <td>
+              @if (r.estado === 'CONFIRMADA') {
+                @if (confirmandoId() === r.id) {
+                  <span class="confirmacion-linea">
+                    ¿Cancelar?
+                    <button type="button" class="btn btn-peligro btn-sm" [disabled]="procesandoId() === r.id" (click)="cancelar(r)">Sí</button>
+                    <button type="button" class="btn btn-secundario btn-sm" (click)="confirmandoId.set(null)">No</button>
+                  </span>
+                } @else {
+                  @if (puedeAtender(r)) {
+                    <button type="button" class="btn btn-primario btn-sm" [disabled]="procesandoId() === r.id" (click)="atender(r)">Marcar atendida</button>
+                  }
+                  <button type="button" class="btn btn-secundario btn-sm" (click)="confirmandoId.set(r.id)">Cancelar</button>
+                }
+              } @else {
+                <span class="nota">Sin acciones</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

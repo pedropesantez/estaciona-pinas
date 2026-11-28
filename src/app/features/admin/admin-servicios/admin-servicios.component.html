@@ -1,0 +1,88 @@
+<h2>Servicios y tarifas</h2>
+
+<form class="formulario-caja ancho" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <h3>{{ editandoId() ? 'Editar servicio' : 'Nuevo servicio' }}</h3>
+
+  <div class="campo">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" type="text" formControlName="nombre" [attr.aria-invalid]="mostrarError(form.controls.nombre)">
+    @if (mostrarError(form.controls.nombre)) {
+      <p class="error">Escribe un nombre de al menos 3 caracteres.</p>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="descripcion">Descripción</label>
+    <textarea id="descripcion" rows="2" formControlName="descripcion" [attr.aria-invalid]="mostrarError(form.controls.descripcion)"></textarea>
+    @if (mostrarError(form.controls.descripcion)) {
+      <p class="error">Escribe una descripción (máximo 200 caracteres).</p>
+    }
+  </div>
+
+  <div class="fila">
+    <div class="campo">
+      <label for="duracion">Duración (minutos)</label>
+      <input id="duracion" type="number" step="15" formControlName="duracionMin" [attr.aria-invalid]="mostrarError(form.controls.duracionMin)">
+      @if (mostrarError(form.controls.duracionMin)) {
+        <p class="error">Entre 15 y 720 minutos.</p>
+      }
+    </div>
+    <div class="campo">
+      <label for="precio">Precio (USD)</label>
+      <input id="precio" type="number" step="0.05" min="0" formControlName="precio" [attr.aria-invalid]="mostrarError(form.controls.precio)">
+      @if (mostrarError(form.controls.precio)) {
+        <p class="error">El precio no puede ser negativo.</p>
+      }
+    </div>
+  </div>
+
+  <div class="campo campo-check">
+    <input id="activo" type="checkbox" formControlName="activo">
+    <label for="activo">Servicio activo</label>
+  </div>
+
+  <div class="acciones">
+    <button type="submit" class="btn btn-primario" [disabled]="guardando()">{{ editandoId() ? 'Guardar cambios' : 'Crear servicio' }}</button>
+    @if (editandoId()) {
+      <button type="button" class="btn btn-secundario" (click)="cancelarEdicion()">Cancelar edición</button>
+    }
+  </div>
+</form>
+
+@if (cargando()) {
+  <p class="cargando" role="status">Cargando servicios…</p>
+} @else if (lista().length === 0) {
+  <div class="vacio">
+    <p>Aún no hay servicios registrados.</p>
+    <button type="button" class="btn btn-secundario" [disabled]="guardando()" (click)="cargarDemo()">Cargar datos de demostración</button>
+  </div>
+} @else {
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <caption class="solo-lectores">Servicios registrados</caption>
+      <thead>
+        <tr>
+          <th scope="col">Nombre</th>
+          <th scope="col">Duración</th>
+          <th scope="col">Precio</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (s of lista(); track s.id) {
+          <tr>
+            <td>{{ s.nombre }}</td>
+            <td>{{ duracionTexto(s.duracionMin) }}</td>
+            <td>{{ s.precio | currency: 'USD' }}</td>
+            <td><span [class]="'etiqueta ' + (s.activo ? 'estado-confirmada' : 'estado-cancelada')">{{ s.activo ? 'Activo' : 'Inactivo' }}</span></td>
+            <td>
+              <button type="button" class="btn btn-secundario btn-sm" (click)="editar(s)">Editar</button>
+              <button type="button" class="btn btn-secundario btn-sm" (click)="alternarActivo(s)">{{ s.activo ? 'Desactivar' : 'Activar' }}</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
