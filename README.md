@@ -1,59 +1,106 @@
-# EstacionaPinas
+# EstacionaPiñas · Plataforma Web para Gestión de Servicios y Reservas
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+Proyecto integrador de Programación Web. Contexto elegido: **reserva de estacionamientos en Piñas (El Oro)**.
+Estado: **Fase I (Angular + Firebase)** · etiqueta `fase-1`.
 
-## Development server
+## Integrantes
+| Nombre | Responsabilidad principal |
+|---|---|
+| Pedro Pesántez | Creación de modelos |
+| Cristhian Añazco | Despliegue |
 
-To start a local development server, run:
+## Contexto y problemática
+La gestión de plazas de estacionamiento se hace de forma manual: hay cruces de horarios y no hay trazabilidad.
+La plataforma centraliza las tarifas, la disponibilidad de las plazas y las reservas.
 
+## Equivalencia con el proyecto
+- **Servicio** = tarifa de estacionamiento (nombre, descripción, duración, precio).
+- **Recurso reservable** = plaza de estacionamiento (zona, horario y días de atención, servicios compatibles).
+- **Reserva** = plaza + servicio + fecha/hora + placa del vehículo. Estados: `CONFIRMADA`, `CANCELADA`, `ATENDIDA`.
+
+## Roles
+- **Visitante:** consulta tarifas y disponibilidad; puede registrarse o ingresar.
+- **Cliente:** reserva, consulta sus reservas y cancela las propias antes de que inicien.
+- **Administrador:** gestiona servicios, plazas, disponibilidad y reservas (cancelar, marcar atendida).
+
+## Regla de negocio central
+Una plaza no puede tener dos reservas activas con horarios superpuestos.
+Hay solapamiento cuando `nuevoInicio < finExistente && nuevoFin > inicioExistente`.
+Una reserva puede empezar exactamente cuando termina otra. Las canceladas liberan el horario.
+Ejemplo: con una reserva de 10:00 a 10:30, se rechaza 10:15–10:45 y se acepta 10:30–11:00.
+Otras validaciones: servicio y plaza activos y compatibles, inicio futuro, intervalo dentro del horario de atención y placa válida.
+Los cambios en servicios o plazas no modifican reservas existentes (cada reserva guarda su propia copia de duración, precio y datos).
+La disponibilidad se publica en la colección `ocupaciones`, sin datos personales.
+
+**Zona horaria del negocio:** `America/Guayaquil` (UTC-5, sin horario de verano). La interfaz y lo guardado en Firestore usan el mismo criterio (`src/app/core/utils/fecha.util.ts`).
+
+## Tecnologías y versiones
+Angular 22 · TypeScript 6 · Firebase JS SDK 13 (Authentication + Cloud Firestore) · Node 22 · HTML, CSS y JavaScript para el prototipo.
+
+## Instalación y ejecución
 ```bash
-ng serve
+git clone https://github.com/pedropesantez/estaciona-pinas.git
+cd estaciona-pinas
+npm install
+# editar src/environments/environment.ts con la configuración de Firebase
+npm start        # http://localhost:4200
+npm run build    # compilación de producción
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Configuración de Firebase
+1. Crear un proyecto y una app web; copiar la configuración en `src/environments/environment.ts`.
+2. Authentication → activar **Correo/contraseña**.
+3. Firestore Database → crear la base de datos.
+4. Publicar `firestore.rules` (consola → Reglas, o `firebase deploy --only firestore:rules`).
+5. Publicar la app: `ng build` y `firebase deploy`.
 
-## Code scaffolding
+## Asignación controlada del rol administrador
+Todo registro crea un **cliente**. Para crear un administrador: registrar la cuenta en la app, abrir Firestore → `usuarios/{uid}` y cambiar `rol` a `administrador`.
+Las reglas impiden que una persona se asigne ese rol por sí misma.
+Con la sesión de administrador, *Servicios y tarifas → Cargar datos de demostración* crea datos ficticios.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Cuentas de prueba (ficticias)
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administrador | [ ] | [ ] |
+| Cliente | [ ] | [ ] |
 
-```bash
-ng generate component component-name
-```
+(Las credenciales reales se entregan por el canal privado definido en el AVAC.)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Estructura
+- `prototipo-html/`: primera interfaz en HTML, CSS y JavaScript.
+- `src/app/core/`: modelos, utilidades, reglas de reserva, servicios de Firebase y guards.
+- `src/app/features/`: pantallas (inicio, catálogo, detalle, reservar, mis reservas, ingreso, registro, administración).
+- `firestore.rules`, `firebase.json`: seguridad y publicación.
 
-```bash
-ng generate --help
-```
+## Mapa de navegación
+`/` Inicio · `/tarifas` Catálogo → `/tarifas/:id` Detalle → `/reservar/:id` Reserva · `/ingresar` · `/registro` · `/mis-reservas` (cliente) · `/admin/reservas`, `/admin/servicios`, `/admin/plazas` (administrador).
 
-## Building
+## Modelo de datos (Firestore)
+- `usuarios/{uid}`: nombre, email, telefono, rol, creadoEn.
+- `servicios/{id}`: nombre, descripcion, duracionMin, precio, activo.
+- `recursos/{id}`: nombre, zona, descripcion, horaApertura, horaCierre, diasAtencion[], serviciosIds[], activo.
+- `reservas/{id}`: usuarioId, clienteNombre, placa, servicioId/Nombre, precio, recursoId/Nombre, zona, inicio, fin, estado.
+- `ocupaciones/{id}` (mismo id que la reserva): recursoId, usuarioId, inicio, fin.
 
-To build the project run:
+## Seguridad
+Reglas de Firestore por rol y propiedad: el catálogo es público para lectura y solo el administrador lo escribe. Cada cliente lee y cancela únicamente sus reservas. Los estados finales no se modifican.
 
-```bash
-ng build
-```
+## Limitaciones conocidas
+- La comprobación se hace consultando Firestore justo antes de guardar; no hay control transaccional de solicitudes simultáneas. Se resuelve en la Fase II en el backend.
+- Sin pagos, notificaciones, facturación ni cupos grupales (fuera del alcance mínimo).
+- Los listados se filtran en el cliente (volumen de datos de demostración).
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Evidencias
+Carpeta `docs/evidencias/`: [capturas de los flujos, registro de revisión de usabilidad con mejoras aplicadas, URL publicada].
 
-## Running unit tests
+## Uso de inteligencia artificial
+- **Herramienta:** Claude (Anthropic).
+- **Finalidad:** apoyo en el diseño de la solución y en la generación de código base.
+- **Partes asistidas:** [indicar: estructura Angular, servicios de Firebase, reglas de Firestore, prototipo, README, ...].
+- **Tipo de ayuda:** generación de borradores de código y explicación de conceptos.
+- **Verificaciones realizadas:** [indicar lo que el equipo hizo: pruebas manuales, lectura y adaptación del código, pruebas en Firebase, ...].
+- Todo el código fue revisado, ejecutado y comprendido por el equipo, que puede explicarlo en la sustentación.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Control de versiones
+Ramas `main` y `develop`; trabajo en `feature/*`. Commits convencionales. Etiqueta de entrega: `fase-1`.
