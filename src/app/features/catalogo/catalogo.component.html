@@ -1,0 +1,39 @@
+<section class="contenedor seccion">
+  <h1>Tarifas y servicios</h1>
+  <p class="lead">Elige el tiempo de estacionamiento que necesitas.</p>
+
+  <div class="campo campo-busqueda">
+    <label for="buscar">Buscar tarifa</label>
+    <input id="buscar" type="search" placeholder="Ejemplo: 1 hora" #caja (input)="busqueda.set(caja.value)">
+  </div>
+
+  @if (cargando()) {
+    <p class="cargando" role="status">Cargando tarifas…</p>
+  } @else if (filtrada().length === 0) {
+    <div class="vacio">
+      <p>No hay tarifas para mostrar.</p>
+      @if (lista().length > 0) {
+        <p>Prueba con otra búsqueda.</p>
+      } @else {
+        <p>Aún no se han publicado tarifas. Vuelve más tarde.</p>
+      }
+    </div>
+  } @else {
+    <div class="rejilla">
+      @for (s of filtrada(); track s.id) {
+        <article class="tarjeta">
+          <h2>{{ s.nombre }}</h2>
+          <p>{{ s.descripcion }}</p>
+          <p class="meta">
+            <span>Duración: {{ duracionTexto(s.duracionMin) }}</span>
+            <span class="precio">{{ s.precio | currency: 'USD' }}</span>
+          </p>
+          <div class="acciones">
+            <a [routerLink]="['/tarifas', s.id]" class="btn btn-secundario btn-sm">Ver detalle</a>
+            <a [routerLink]="['/reservar', s.id]" class="btn btn-primario btn-sm">Reservar</a>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

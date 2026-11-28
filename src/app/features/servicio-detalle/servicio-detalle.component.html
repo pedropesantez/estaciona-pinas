@@ -1,0 +1,43 @@
+<section class="contenedor seccion">
+  <p><a routerLink="/tarifas">← Volver a tarifas</a></p>
+
+  @if (cargando()) {
+    <p class="cargando" role="status">Cargando detalle…</p>
+  } @else if (servicio(); as s) {
+    <h1>{{ s.nombre }}</h1>
+    <p class="lead">{{ s.descripcion }}</p>
+    <p class="meta">
+      <span>Duración: {{ duracionTexto(s.duracionMin) }}</span>
+      <span class="precio">{{ s.precio | currency: 'USD' }}</span>
+    </p>
+
+    <h2>Plazas disponibles para esta tarifa</h2>
+    @if (plazas().length === 0) {
+      <div class="vacio"><p>Por ahora no hay plazas activas para este servicio.</p></div>
+    } @else {
+      <div class="rejilla">
+        @for (p of plazas(); track p.id) {
+          <article class="tarjeta">
+            <h3>{{ p.nombre }}</h3>
+            <p>{{ p.zona }}</p>
+            <p>{{ p.descripcion }}</p>
+            <p class="meta">
+              <span>{{ p.horaApertura }} – {{ p.horaCierre }}</span>
+              <span>{{ diasTexto(p.diasAtencion) }}</span>
+            </p>
+          </article>
+        }
+      </div>
+    }
+
+    <div class="acciones">
+      <a [routerLink]="['/reservar', s.id]" class="btn btn-primario">Consultar disponibilidad y reservar</a>
+    </div>
+  } @else {
+    <div class="vacio">
+      <h1>Servicio no disponible</h1>
+      <p>El servicio que buscas no existe o no está activo.</p>
+      <a routerLink="/tarifas" class="btn btn-primario">Ver tarifas</a>
+    </div>
+  }
+</section>
