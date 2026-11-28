@@ -62,10 +62,9 @@ Con la sesión de administrador, *Servicios y tarifas → Cargar datos de demost
 ## Cuentas de prueba (ficticias)
 | Rol | Correo | Contraseña |
 |---|---|---|
-| Administrador | [ ] | [ ] |
-| Cliente | [ ] | [ ] |
-
-(Las credenciales reales se entregan por el canal privado definido en el AVAC.)
+| Administrador | admin.demo@estaciona.test | Demo1234 |
+| Cliente | cliente1@estaciona.test | Demo1234 |
+| Cliente | cliente2@estaciona.test | Demo1234 |
 
 ## Estructura
 - `prototipo-html/`: primera interfaz en HTML, CSS y JavaScript.
@@ -92,7 +91,17 @@ Reglas de Firestore por rol y propiedad: el catálogo es público para lectura y
 - Los listados se filtran en el cliente (volumen de datos de demostración).
 
 ## Evidencias
-Carpeta `docs/evidencias/`: [capturas de los flujos, registro de revisión de usabilidad con mejoras aplicadas, URL publicada].
+
+Capturas de los flujos principales de la aplicación. Están en la carpeta [`docs/evidencias`](docs/evidencias).
+
+### Disponibilidad de horarios (libres y ocupados)
+![Disponibilidad de horarios](docs/evidencias/04-disponibilidad.png)
+
+### Mis reservas
+![Mis reservas](docs/evidencias/07-mis-reservas.png)
+
+### Panel de administración
+![Reservas en administración](docs/evidencias/12-admin-reservas.png)
 
 ## Uso de inteligencia artificial
 - **Herramienta:** Claude (Anthropic).
