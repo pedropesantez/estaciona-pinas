@@ -1,0 +1,47 @@
+<section class="hero">
+  <div class="contenedor hero-interno">
+    <div>
+      <p class="sobretitulo">Piñas · El Oro</p>
+      <h1>Reserva tu estacionamiento sin vueltas ni filas</h1>
+      <p class="lead">Consulta las tarifas, revisa qué plazas están libres y confirma tu reserva en pocos pasos.</p>
+      <div class="acciones">
+        <a routerLink="/tarifas" class="btn btn-primario">Ver tarifas</a>
+        @if (auth.iniciado() && !auth.autenticado()) {
+          <a routerLink="/registro" class="btn btn-secundario">Crear cuenta</a>
+        }
+        @if (auth.esCliente()) {
+          <a routerLink="/mis-reservas" class="btn btn-secundario">Mis reservas</a>
+        }
+      </div>
+    </div>
+    <img src="img/logo-pinas.png" alt="Logo de Piñas" width="180" height="200">
+  </div>
+</section>
+
+<section class="contenedor seccion" aria-labelledby="como-funciona">
+  <h2 id="como-funciona">¿Cómo funciona?</h2>
+  <ol class="pasos">
+    <li><strong>Consulta las tarifas.</strong> Elige el tiempo de estacionamiento que necesitas.</li>
+    <li><strong>Elige fecha y plaza.</strong> Verás en tiempo real los horarios libres y ocupados.</li>
+    <li><strong>Confirma tu reserva.</strong> Inicia sesión e indica la placa de tu vehículo.</li>
+    <li><strong>Consúltala o cancélala.</strong> Revisa tus reservas y cancela las que aún no empezaron.</li>
+  </ol>
+</section>
+
+<section class="contenedor seccion" aria-labelledby="quien-usa">
+  <h2 id="quien-usa">¿Quién puede hacer qué?</h2>
+  <div class="rejilla">
+    <article class="tarjeta">
+      <h3>Visitante</h3>
+      <p>Consulta tarifas y disponibilidad. Puede registrarse o iniciar sesión para reservar.</p>
+    </article>
+    <article class="tarjeta">
+      <h3>Cliente</h3>
+      <p>Reserva una plaza, consulta sus reservas y cancela las propias antes de que inicien.</p>
+    </article>
+    <article class="tarjeta">
+      <h3>Administrador</h3>
+      <p>Gestiona tarifas, plazas y horarios, y atiende o cancela reservas.</p>
+    </article>
+  </div>
+</section>

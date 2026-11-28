@@ -1,0 +1,52 @@
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera-interna">
+    <a routerLink="/" class="marca" aria-label="EstacionaPiñas, ir al inicio">
+      <img src="img/logo-pinas.png" alt="" width="40" height="44">
+      <span>Estaciona<strong>Piñas</strong></span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-boton"
+      aria-controls="menu-principal"
+      [attr.aria-expanded]="menuAbierto()"
+      (click)="menuAbierto.set(!menuAbierto())"
+    >
+      Menú
+    </button>
+
+    <nav id="menu-principal" class="menu" [class.abierto]="menuAbierto()" aria-label="Navegación principal" (click)="menuAbierto.set(false)">
+      <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/tarifas" routerLinkActive="activo">Tarifas</a>
+      @if (auth.esCliente()) {
+        <a routerLink="/mis-reservas" routerLinkActive="activo">Mis reservas</a>
+      }
+      @if (auth.esAdmin()) {
+        <a routerLink="/admin" routerLinkActive="activo">Administración</a>
+      }
+
+      @if (auth.usuario(); as u) {
+        <span class="usuario">{{ u.nombre || u.email }} · {{ u.rol }}</span>
+        <button type="button" class="btn btn-secundario btn-sm" (click)="salir()">Cerrar sesión</button>
+      } @else if (auth.iniciado()) {
+        <a routerLink="/ingresar" routerLinkActive="activo">Ingresar</a>
+        <a routerLink="/registro" class="btn btn-primario btn-sm">Crear cuenta</a>
+      }
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p>EstacionaPiñas · Proyecto académico de Programación Web · {{ anio }}</p>
+    <p>Todos los datos mostrados son ficticios.</p>
+  </div>
+</footer>
+
+<app-toast />
