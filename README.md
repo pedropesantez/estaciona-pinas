@@ -59,12 +59,9 @@ Todo registro crea un **cliente**. Para crear un administrador: registrar la cue
 Las reglas impiden que una persona se asigne ese rol por sí misma.
 Con la sesión de administrador, *Servicios y tarifas → Cargar datos de demostración* crea datos ficticios.
 
-## Cuentas de prueba (ficticias)
-| Rol | Correo | Contraseña |
-|---|---|---|
-| Administrador | admin.demo@estaciona.test | Demo1234 |
-| Cliente | cliente1@estaciona.test | Demo1234 |
-| Cliente | cliente2@estaciona.test | Demo1234 |
+## Cuentas de prueba
+Existen cuentas ficticias de prueba: un administrador y dos clientes.
+Sus credenciales se entregan por el canal privado de la actividad en AVAC y no se publican en este repositorio.
 
 ## Estructura
 - `prototipo-html/`: primera interfaz en HTML, CSS y JavaScript.
