@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EstacionaPiñas · Prototipo HTML, CSS y JavaScript</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="#inicio">
+      <img src="logo-pinas.png" alt="" width="40" height="44">
+      <span>Estaciona<strong>Piñas</strong></span>
+    </a>
+    <button id="boton-menu" class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu" aria-label="Principal">
+      <a href="#tarifas">Tarifas</a>
+      <a href="#reservar">Reservar</a>
+      <a href="#mis-reservas">Mis reservas</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section id="inicio" class="hero" aria-labelledby="titulo-inicio">
+      <h1 id="titulo-inicio">Reserva tu estacionamiento en Piñas</h1>
+      <p>Consulta tarifas, revisa los horarios libres y confirma tu reserva.</p>
+      <a class="btn" href="#tarifas">Ver tarifas</a>
+    </section>
+
+    <section id="tarifas" aria-labelledby="titulo-tarifas">
+      <h2 id="titulo-tarifas">Tarifas y servicios</h2>
+      <label for="buscar">Buscar tarifa</label>
+      <input id="buscar" type="search" placeholder="Ejemplo: 1 hora">
+      <div id="lista-tarifas" class="rejilla" aria-live="polite"></div>
+    </section>
+
+    <section id="reservar" aria-labelledby="titulo-reservar">
+      <h2 id="titulo-reservar">Reservar una plaza</h2>
+      <form id="form-reserva" novalidate>
+        <div class="fila">
+          <div class="campo">
+            <label for="tarifa">Tarifa</label>
+            <select id="tarifa" required></select>
+          </div>
+          <div class="campo">
+            <label for="plaza">Plaza</label>
+            <select id="plaza" required></select>
+          </div>
+          <div class="campo">
+            <label for="fecha">Fecha</label>
+            <input id="fecha" type="date" required>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Horarios (tachado = ocupado)</legend>
+          <div id="franjas" class="franjas"></div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="placa">Placa del vehículo</label>
+          <input id="placa" type="text" placeholder="ABC-1234" maxlength="8" required aria-describedby="error-placa">
+          <p id="error-placa" class="error" hidden>Escribe una placa válida. Ejemplo: ABC-1234.</p>
+        </div>
+
+        <button class="btn" type="submit">Confirmar reserva</button>
+        <p id="mensaje" role="status"></p>
+      </form>
+    </section>
+
+    <section id="mis-reservas" aria-labelledby="titulo-mis">
+      <h2 id="titulo-mis">Mis reservas</h2>
+      <ul id="lista-reservas" class="lista"></ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Prototipo académico · Fase I · Datos ficticios</p>
+  </footer>
+</body>
+</html>

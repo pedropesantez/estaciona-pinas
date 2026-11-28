@@ -1,0 +1,115 @@
+<section class="contenedor seccion">
+  <p><a routerLink="/tarifas">← Volver a tarifas</a></p>
+
+  @if (cargando()) {
+    <p class="cargando" role="status">Cargando…</p>
+  } @else if (servicio(); as s) {
+    <h1>Reservar: {{ s.nombre }}</h1>
+    <p class="meta">
+      <span>Duración: {{ duracionTexto(s.duracionMin) }}</span>
+      <span class="precio">{{ s.precio | currency: 'USD' }}</span>
+    </p>
+
+    @if (plazas().length === 0) {
+      <div class="vacio">
+        <p>Por ahora no hay plazas activas compatibles con este servicio.</p>
+        <a routerLink="/tarifas" class="btn btn-primario">Ver otras tarifas</a>
+      </div>
+    } @else {
+      <div class="paso">
+        <h2>1. Elige la fecha</h2>
+        <div class="campo">
+          <label for="fecha">Fecha</label>
+          <input id="fecha" type="date" [min]="hoy" [value]="fecha()" #cajaFecha (change)="cambiarFecha(cajaFecha.value)">
+        </div>
+      </div>
+
+      <div class="paso">
+        <h2>2. Elige la plaza</h2>
+        <div class="opciones">
+          @for (p of plazas(); track p.id) {
+            <button type="button" class="opcion" [class.activa]="p.id === recursoId()" [attr.aria-pressed]="p.id === recursoId()" (click)="elegirPlaza(p.id)">
+              <strong>{{ p.nombre }}</strong>
+              <span>{{ p.zona }}</span>
+              <small>{{ p.horaApertura }} – {{ p.horaCierre }} · {{ diasTexto(p.diasAtencion) }}</small>
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="paso">
+        <h2>3. Elige el horario</h2>
+        @if (cargandoDisponibilidad()) {
+          <p class="cargando" role="status">Consultando disponibilidad…</p>
+        } @else if (!atiendeEseDia()) {
+          <div class="vacio"><p>Esta plaza no atiende el día elegido. Prueba con otra fecha.</p></div>
+        } @else if (franjas().length === 0) {
+          <div class="vacio"><p>No hay horarios para este servicio en la plaza elegida.</p></div>
+        } @else {
+          <p class="nota">Los horarios tachados están ocupados o ya pasaron.</p>
+          <div class="franjas">
+            @for (f of franjas(); track f.inicio.getTime()) {
+              <button
+                type="button"
+                class="franja"
+                [class.seleccionada]="esElegida(f)"
+                [disabled]="!f.disponible"
+                [attr.aria-pressed]="esElegida(f)"
+                (click)="franjaElegida.set(f)"
+              >
+                {{ f.etiqueta }}
+                @if (f.motivo === 'ocupado') {
+                  <small>Ocupado</small>
+                } @else if (f.motivo === 'pasado') {
+                  <small>Pasado</small>
+                }
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="paso">
+        <h2>4. Confirma tu reserva</h2>
+        @if (!auth.iniciado()) {
+          <p class="cargando" role="status">Comprobando sesión…</p>
+        } @else if (!auth.autenticado()) {
+          <div class="aviso-caja">
+            <p>Para confirmar la reserva necesitas una cuenta.</p>
+            <a routerLink="/ingresar" [queryParams]="{ returnUrl: urlActual }" class="btn btn-primario btn-sm">Ingresar</a>
+            <a routerLink="/registro" [queryParams]="{ returnUrl: urlActual }" class="btn btn-secundario btn-sm">Crear cuenta</a>
+          </div>
+        } @else if (!auth.esCliente()) {
+          <div class="aviso-caja"><p>Las cuentas administrativas no realizan reservas.</p></div>
+        } @else {
+          @if (franjaElegida(); as f) {
+            <dl class="resumen">
+              <div><dt>Plaza</dt><dd>{{ plazaActual()?.nombre }} · {{ plazaActual()?.zona }}</dd></div>
+              <div><dt>Fecha</dt><dd>{{ fechaCorta(f.inicio) }}</dd></div>
+              <div><dt>Horario</dt><dd>{{ f.etiqueta }}</dd></div>
+              <div><dt>Valor</dt><dd>{{ s.precio | currency: 'USD' }}</dd></div>
+            </dl>
+            <div class="campo">
+              <label for="placa">Placa del vehículo</label>
+              <input id="placa" type="text" [formControl]="placa" placeholder="ABC-1234" maxlength="8" autocomplete="off" [attr.aria-invalid]="mostrarError(placa)">
+              @if (mostrarError(placa)) {
+                <p class="error">Escribe una placa válida. Ejemplo: ABC-1234.</p>
+              }
+            </div>
+            <button type="button" class="btn btn-primario" [disabled]="enviando()" (click)="confirmar()">
+              {{ enviando() ? 'Confirmando…' : 'Confirmar reserva' }}
+            </button>
+          } @else {
+            <p class="nota">Elige un horario disponible para continuar.</p>
+          }
+        }
+      </div>
+    }
+  } @else {
+    <div class="vacio">
+      <h1>Servicio no disponible</h1>
+      <p>El servicio que buscas no existe o no está activo.</p>
+      <a routerLink="/tarifas" class="btn btn-primario">Ver tarifas</a>
+    </div>
+  }
+</section>

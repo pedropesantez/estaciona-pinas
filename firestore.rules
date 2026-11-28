@@ -1,0 +1,89 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Funciones auxiliares ----------
+    function haySesion() {
+      return request.auth != null;
+    }
+
+    function esDueno(uid) {
+      return haySesion() && request.auth.uid == uid;
+    }
+
+    // El rol se lee del perfil guardado en usuarios/{uid}.
+    function esAdmin() {
+      return haySesion()
+        && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == 'administrador';
+    }
+
+    // ---------- Perfiles ----------
+    match /usuarios/{uid} {
+      allow read: if esDueno(uid) || esAdmin();
+      // Toda cuenta nueva nace como cliente. El rol administrador se asigna desde la consola de Firebase.
+      allow create: if esDueno(uid)
+        && request.resource.data.rol == 'cliente'
+        && request.resource.data.keys().hasOnly(['nombre', 'email', 'telefono', 'rol', 'creadoEn']);
+      allow update, delete: if false;
+    }
+
+    // ---------- Catálogo (lectura pública, escritura solo administrador) ----------
+    match /servicios/{id} {
+      allow read: if true;
+      allow create, update: if esAdmin();
+      allow delete: if false; // se desactivan, no se eliminan
+    }
+
+    match /recursos/{id} {
+      allow read: if true;
+      allow create, update: if esAdmin();
+      allow delete: if false;
+    }
+
+    // ---------- Reservas (privadas: cada cliente ve solo las suyas) ----------
+    match /reservas/{id} {
+      allow read: if esAdmin() || (haySesion() && resource.data.usuarioId == request.auth.uid);
+
+      allow create: if haySesion()
+        && request.resource.data.usuarioId == request.auth.uid
+        && request.resource.data.estado == 'CONFIRMADA'
+        && request.resource.data.inicio > request.time
+        && request.resource.data.fin > request.resource.data.inicio;
+
+      // Solo se puede salir del estado CONFIRMADA:
+      //  - CANCELADA: el dueño (antes de que inicie) o el administrador.
+      //  - ATENDIDA: solo el administrador, cuando el intervalo ya terminó.
+      allow update: if resource.data.estado == 'CONFIRMADA'
+        && (esAdmin() || esDueno(resource.data.usuarioId))
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'actualizadoEn'])
+        && (
+          (request.resource.data.estado == 'CANCELADA' && (esAdmin() || resource.data.inicio > request.time))
+          || (request.resource.data.estado == 'ATENDIDA' && esAdmin() && request.time >= resource.data.fin)
+        );
+
+      allow delete: if false;
+    }
+
+    // ---------- Ocupaciones (públicas, sin datos personales) ----------
+    // Permiten calcular la disponibilidad sin exponer las reservas de otras personas.
+    match /ocupaciones/{id} {
+      allow read: if true;
+
+      // Solo se crea junto con su reserva (mismo lote de escritura) y con los mismos datos.
+      allow create: if haySesion()
+        && request.resource.data.usuarioId == request.auth.uid
+        && request.resource.data.fin > request.resource.data.inicio
+        && getAfter(/databases/$(database)/documents/reservas/$(id)).data.usuarioId == request.auth.uid
+        && getAfter(/databases/$(database)/documents/reservas/$(id)).data.recursoId == request.resource.data.recursoId
+        && getAfter(/databases/$(database)/documents/reservas/$(id)).data.inicio == request.resource.data.inicio
+        && getAfter(/databases/$(database)/documents/reservas/$(id)).data.fin == request.resource.data.fin;
+
+      allow update: if false;
+
+      // Solo se libera el horario si la reserva queda CANCELADA en el mismo lote.
+      allow delete: if (esAdmin() || (haySesion() && resource.data.usuarioId == request.auth.uid))
+        && getAfter(/databases/$(database)/documents/reservas/$(id)).data.estado == 'CANCELADA';
+    }
+  }
+}

@@ -1,0 +1,57 @@
+<section class="contenedor seccion">
+  <h1>Mis reservas</h1>
+  <p class="lead">Consulta el estado de tus reservas y cancela las que aún no han empezado.</p>
+
+  <div class="filtros" role="group" aria-label="Filtrar por estado">
+    @for (f of filtros; track f.valor) {
+      <button type="button" class="chip" [class.activo]="filtro() === f.valor" [attr.aria-pressed]="filtro() === f.valor" (click)="filtro.set(f.valor)">
+        {{ f.texto }}
+      </button>
+    }
+  </div>
+
+  @if (cargando()) {
+    <p class="cargando" role="status">Cargando tus reservas…</p>
+  } @else if (visibles().length === 0) {
+    <div class="vacio">
+      @if (reservas().length === 0) {
+        <p>Aún no tienes reservas.</p>
+        <a routerLink="/tarifas" class="btn btn-primario">Reservar ahora</a>
+      } @else {
+        <p>No tienes reservas con ese estado.</p>
+      }
+    </div>
+  } @else {
+    <div class="lista">
+      @for (r of visibles(); track r.id) {
+        <article class="tarjeta reserva">
+          <header class="reserva-cabecera">
+            <h2>{{ r.servicioNombre }}</h2>
+            <span [class]="'etiqueta estado-' + r.estado.toLowerCase()">{{ etiqueta[r.estado] }}</span>
+          </header>
+          <dl class="resumen">
+            <div><dt>Plaza</dt><dd>{{ r.recursoNombre }} · {{ r.zona }}</dd></div>
+            <div><dt>Fecha</dt><dd>{{ fechaCorta(r.inicio) }}</dd></div>
+            <div><dt>Horario</dt><dd>{{ horaCorta(r.inicio) }} – {{ horaCorta(r.fin) }}</dd></div>
+            <div><dt>Placa</dt><dd>{{ r.placa }}</dd></div>
+            <div><dt>Valor</dt><dd>{{ r.precio | currency: 'USD' }}</dd></div>
+          </dl>
+
+          @if (puedeCancelar(r)) {
+            @if (confirmandoId() === r.id) {
+              <div class="confirmacion" role="alert">
+                <p>¿Seguro que quieres cancelar esta reserva?</p>
+                <button type="button" class="btn btn-peligro btn-sm" [disabled]="procesandoId() === r.id" (click)="cancelar(r)">
+                  {{ procesandoId() === r.id ? 'Cancelando…' : 'Sí, cancelar' }}
+                </button>
+                <button type="button" class="btn btn-secundario btn-sm" (click)="confirmandoId.set(null)">No, mantener</button>
+              </div>
+            } @else {
+              <button type="button" class="btn btn-secundario btn-sm" (click)="confirmandoId.set(r.id)">Cancelar reserva</button>
+            }
+          }
+        </article>
+      }
+    </div>
+  }
+</section>

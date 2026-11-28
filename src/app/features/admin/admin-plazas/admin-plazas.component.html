@@ -1,0 +1,116 @@
+<h2>Plazas y disponibilidad</h2>
+
+<form class="formulario-caja ancho" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <h3>{{ editandoId() ? 'Editar plaza' : 'Nueva plaza' }}</h3>
+
+  <div class="fila">
+    <div class="campo">
+      <label for="nombre">Nombre de la plaza</label>
+      <input id="nombre" type="text" formControlName="nombre" placeholder="Plaza C-03" [attr.aria-invalid]="mostrarError(form.controls.nombre)">
+      @if (mostrarError(form.controls.nombre)) {
+        <p class="error">Escribe el nombre de la plaza.</p>
+      }
+    </div>
+    <div class="campo">
+      <label for="zona">Zona</label>
+      <input id="zona" type="text" formControlName="zona" placeholder="Zona Centro" [attr.aria-invalid]="mostrarError(form.controls.zona)">
+      @if (mostrarError(form.controls.zona)) {
+        <p class="error">Escribe la zona.</p>
+      }
+    </div>
+  </div>
+
+  <div class="campo">
+    <label for="descripcion">Descripción (opcional)</label>
+    <input id="descripcion" type="text" formControlName="descripcion">
+  </div>
+
+  <div class="fila">
+    <div class="campo">
+      <label for="apertura">Hora de apertura</label>
+      <input id="apertura" type="time" formControlName="horaApertura">
+    </div>
+    <div class="campo">
+      <label for="cierre">Hora de cierre</label>
+      <input id="cierre" type="time" formControlName="horaCierre">
+    </div>
+  </div>
+
+  <fieldset class="grupo">
+    <legend>Días de atención</legend>
+    @for (d of opcionesDias; track d.n) {
+      <label class="check">
+        <input type="checkbox" [checked]="diasElegidos().includes(d.n)" (change)="alternarDia(d.n)">
+        {{ d.nombre }}
+      </label>
+    }
+  </fieldset>
+
+  <fieldset class="grupo">
+    <legend>Servicios compatibles</legend>
+    @if (servicios().length === 0) {
+      <p class="nota">Primero crea al menos un servicio.</p>
+    }
+    @for (s of servicios(); track s.id) {
+      <label class="check">
+        <input type="checkbox" [checked]="serviciosElegidos().includes(s.id)" (change)="alternarServicio(s.id)">
+        {{ s.nombre }}{{ s.activo ? '' : ' (inactivo)' }}
+      </label>
+    }
+  </fieldset>
+
+  <div class="campo campo-check">
+    <input id="activa" type="checkbox" formControlName="activo">
+    <label for="activa">Plaza activa</label>
+  </div>
+
+  @if (errorGeneral()) {
+    <p class="error error-general" role="alert">{{ errorGeneral() }}</p>
+  }
+
+  <div class="acciones">
+    <button type="submit" class="btn btn-primario" [disabled]="guardando()">{{ editandoId() ? 'Guardar cambios' : 'Crear plaza' }}</button>
+    @if (editandoId()) {
+      <button type="button" class="btn btn-secundario" (click)="cancelarEdicion()">Cancelar edición</button>
+    }
+  </div>
+</form>
+
+@if (cargando()) {
+  <p class="cargando" role="status">Cargando plazas…</p>
+} @else if (lista().length === 0) {
+  <div class="vacio"><p>Aún no hay plazas registradas.</p></div>
+} @else {
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <caption class="solo-lectores">Plazas registradas</caption>
+      <thead>
+        <tr>
+          <th scope="col">Plaza</th>
+          <th scope="col">Zona</th>
+          <th scope="col">Horario</th>
+          <th scope="col">Días</th>
+          <th scope="col">Servicios</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of lista(); track r.id) {
+          <tr>
+            <td>{{ r.nombre }}</td>
+            <td>{{ r.zona }}</td>
+            <td>{{ r.horaApertura }} – {{ r.horaCierre }}</td>
+            <td>{{ diasTexto(r.diasAtencion) }}</td>
+            <td>{{ nombresServicios(r.serviciosIds) }}</td>
+            <td><span [class]="'etiqueta ' + (r.activo ? 'estado-confirmada' : 'estado-cancelada')">{{ r.activo ? 'Activa' : 'Inactiva' }}</span></td>
+            <td>
+              <button type="button" class="btn btn-secundario btn-sm" (click)="editar(r)">Editar</button>
+              <button type="button" class="btn btn-secundario btn-sm" (click)="alternarActivo(r)">{{ r.activo ? 'Desactivar' : 'Activar' }}</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

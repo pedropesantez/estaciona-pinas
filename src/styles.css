@@ -1,1 +1,168 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===== Variables y base ===== */
+:root {
+  --azul: #1b3a7a;
+  --azul-oscuro: #12285a;
+  --amarillo: #f4c430;
+  --verde: #2b7a47;
+  --rojo: #b3302a;
+  --fondo: #f4f6fb;
+  --borde: #d5dbe9;
+  --texto: #1e2430;
+  --suave: #566077;
+  --radio: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { line-height: 1.2; color: var(--azul-oscuro); }
+h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0 0 .5rem; }
+h2 { font-size: 1.35rem; }
+a { color: var(--azul); }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+
+.contenedor { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+.seccion { padding: 2rem 0; }
+.lead { font-size: 1.1rem; color: var(--suave); }
+.nota { color: var(--suave); font-size: .92rem; }
+.solo-lectores { position: absolute; left: -9999px; }
+.saltar { position: absolute; left: -999px; top: 0; background: #fff; padding: .5rem 1rem; z-index: 200; }
+.saltar:focus { left: 0; }
+
+/* ===== Cabecera y navegación ===== */
+.cabecera { background: var(--azul); color: #fff; border-bottom: 4px solid var(--amarillo); }
+.cabecera-interna { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem 0; }
+.marca { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-size: 1.3rem; }
+.marca strong { color: var(--amarillo); }
+.menu-boton { background: transparent; color: #fff; border: 1px solid #fff; border-radius: 8px; padding: .4rem .8rem; font: inherit; cursor: pointer; }
+.menu { display: none; width: 100%; flex-direction: column; gap: .5rem; padding: .5rem 0; }
+.menu.abierto { display: flex; }
+.menu a { color: #fff; text-decoration: none; padding: .3rem .5rem; border-radius: 6px; }
+.menu a.activo { background: rgba(255, 255, 255, .18); }
+.menu a:hover { text-decoration: underline; }
+.menu a.btn-primario { color: var(--azul-oscuro); }
+.usuario { font-size: .9rem; opacity: .9; }
+
+@media (min-width: 860px) {
+  .menu-boton { display: none; }
+  .menu { display: flex; flex-direction: row; align-items: center; width: auto; padding: 0; }
+}
+
+/* ===== Botones ===== */
+.btn {
+  display: inline-block; padding: .65rem 1.1rem; border-radius: 8px; border: 2px solid transparent;
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; text-align: center;
+}
+.btn-sm { padding: .35rem .7rem; font-size: .9rem; }
+.btn-primario { background: var(--amarillo); color: var(--azul-oscuro); }
+.btn-primario:hover { filter: brightness(.95); }
+.btn-secundario { background: #fff; color: var(--azul); border-color: var(--azul); }
+.btn-secundario:hover { background: #eef2fb; }
+.btn-peligro { background: var(--rojo); color: #fff; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.acciones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+
+/* ===== Portada ===== */
+.hero { background: #fff; border-bottom: 1px solid var(--borde); }
+.hero-interno { display: grid; gap: 1.5rem; align-items: center; padding: 2.5rem 0; }
+.hero img { justify-self: center; }
+.sobretitulo { color: var(--verde); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin: 0; }
+.pasos { padding-left: 1.2rem; display: grid; gap: .6rem; }
+
+@media (min-width: 760px) {
+  .hero-interno { grid-template-columns: 1fr auto; }
+}
+
+/* ===== Tarjetas y rejillas ===== */
+.rejilla { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem 1.2rem; }
+.tarjeta h2, .tarjeta h3 { margin-top: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; color: var(--suave); }
+.precio { font-weight: 700; color: var(--verde); }
+.campo-busqueda { max-width: 360px; margin-bottom: 1rem; }
+
+/* ===== Estados vacíos y carga ===== */
+.vacio { background: #fff; border: 2px dashed var(--borde); border-radius: var(--radio); padding: 1.5rem; text-align: center; margin: 1rem 0; }
+.cargando { color: var(--suave); padding: 1rem 0; }
+
+/* ===== Formularios ===== */
+.formulario-caja { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.5rem; max-width: 460px; margin: 0 auto; }
+.formulario-caja.ancho { max-width: none; margin: 1rem 0 1.5rem; }
+.campo { display: flex; flex-direction: column; gap: .25rem; margin-bottom: .9rem; }
+.campo label { font-weight: 600; }
+input, select, textarea {
+  font: inherit; padding: .55rem .7rem; border: 1px solid #98a2b8; border-radius: 8px; background: #fff; color: var(--texto); width: 100%;
+}
+input[aria-invalid='true'] { border-color: var(--rojo); }
+.error { color: var(--rojo); font-size: .9rem; margin: 0; }
+.error-general { background: #fdeceb; border: 1px solid var(--rojo); border-radius: 8px; padding: .6rem .8rem; margin-bottom: 1rem; }
+.fila { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.campo-check { flex-direction: row; align-items: center; gap: .5rem; }
+.campo-check input, .check input { width: auto; }
+.grupo { border: 1px solid var(--borde); border-radius: 8px; margin: 0 0 1rem; padding: .6rem 1rem; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.grupo legend { font-weight: 600; padding: 0 .4rem; }
+.check { display: flex; align-items: center; gap: .35rem; }
+.filtros-admin { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; margin-bottom: 1rem; }
+.filtros-admin .campo { margin-bottom: 0; }
+
+/* ===== Flujo de reserva ===== */
+.paso { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.paso h2 { margin-top: 0; }
+.opciones { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.opcion { display: flex; flex-direction: column; gap: .15rem; text-align: left; padding: .8rem; border: 2px solid var(--borde); border-radius: 8px; background: #fff; font: inherit; cursor: pointer; }
+.opcion.activa { border-color: var(--azul); background: #eef2fb; }
+.opcion small { color: var(--suave); }
+.franjas { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.franja { display: flex; flex-direction: column; align-items: center; padding: .55rem; border: 2px solid var(--verde); border-radius: 8px; background: #fff; color: var(--verde); font: inherit; font-weight: 600; cursor: pointer; }
+.franja:hover:not(:disabled) { background: #eaf6ee; }
+.franja.seleccionada { background: var(--azul); border-color: var(--azul); color: #fff; }
+.franja:disabled { border-color: #c4cad8; background: #eceff5; color: #7b8498; text-decoration: line-through; cursor: not-allowed; }
+.franja small { font-weight: 400; text-decoration: none; display: block; }
+.aviso-caja { background: #fff8dc; border: 1px solid var(--amarillo); border-radius: 8px; padding: .8rem 1rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.aviso-caja p { margin: 0; }
+.resumen { display: grid; gap: .4rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: .5rem 0 1rem; }
+.resumen dt { font-size: .8rem; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
+.resumen dd { margin: 0; font-weight: 600; }
+
+/* ===== Mis reservas y etiquetas ===== */
+.lista { display: grid; gap: 1rem; }
+.reserva-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.reserva-cabecera h2 { margin: 0; }
+.etiqueta { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .82rem; font-weight: 700; }
+.estado-confirmada { background: #e1f3e8; color: #1c5a33; }
+.estado-cancelada { background: #fbe4e2; color: #8a231e; }
+.estado-atendida { background: #e3e9f8; color: #1b3a7a; }
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.chip { padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--azul); background: #fff; color: var(--azul); font: inherit; cursor: pointer; }
+.chip.activo { background: var(--azul); color: #fff; }
+.confirmacion { background: #fdeceb; border: 1px solid var(--rojo); border-radius: 8px; padding: .7rem 1rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.confirmacion p { margin: 0; font-weight: 600; }
+.confirmacion-linea { display: inline-flex; gap: .4rem; align-items: center; }
+
+/* ===== Administración ===== */
+.subnav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+.subnav a { padding: .45rem 1rem; border-radius: 999px; border: 1px solid var(--azul); text-decoration: none; background: #fff; }
+.subnav a.activo { background: var(--azul); color: #fff; }
+.tabla-contenedor { overflow-x: auto; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); }
+.tabla { width: 100%; border-collapse: collapse; min-width: 720px; }
+.tabla th, .tabla td { padding: .6rem .8rem; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+.tabla th { background: var(--azul); color: #fff; font-size: .9rem; }
+.tabla td .btn { margin: .1rem .15rem .1rem 0; }
+
+/* ===== Avisos (toast) y pie ===== */
+.avisos { position: fixed; right: 1rem; bottom: 1rem; display: grid; gap: .5rem; z-index: 100; max-width: min(380px, calc(100% - 2rem)); }
+.aviso { display: flex; justify-content: space-between; gap: .8rem; align-items: flex-start; padding: .7rem 1rem; border-radius: 8px; color: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
+.aviso button { background: none; border: 0; color: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.aviso-exito { background: var(--verde); }
+.aviso-error { background: var(--rojo); }
+.aviso-info { background: var(--azul); }
+.pie { background: var(--azul-oscuro); color: #dbe3f7; padding: 1.2rem 0; margin-top: 2rem; font-size: .9rem; }
+.pie p { margin: .15rem 0; }
