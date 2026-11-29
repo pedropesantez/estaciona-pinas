@@ -23,6 +23,34 @@ La plataforma centraliza las tarifas, la disponibilidad de las plazas y las rese
 - **Cliente:** reserva, consulta sus reservas y cancela las propias antes de que inicien.
 - **Administrador:** gestiona servicios, plazas, disponibilidad y reservas (cancelar, marcar atendida).
 
+## Requisitos
+**Funcionales**
+- RF1. El visitante consulta el catálogo de tarifas, su detalle y los horarios disponibles sin iniciar sesión.
+- RF2. Una persona se registra con nombre, celular, correo y contraseña; el registro siempre crea un cliente.
+- RF3. El usuario inicia y cierra sesión con correo y contraseña (Firebase Authentication).
+- RF4. El cliente reserva una plaza eligiendo tarifa, fecha, plaza, horario e indicando la placa del vehículo.
+- RF5. El sistema rechaza horarios ocupados, pasados o fuera del horario de atención de la plaza.
+- RF6. El cliente consulta sus reservas, filtra por estado y cancela las confirmadas antes de su inicio.
+- RF7. El administrador crea, edita, activa y desactiva tarifas (servicios).
+- RF8. El administrador crea, edita, activa y desactiva plazas, con su zona, horario, días de atención y tarifas compatibles.
+- RF9. El administrador consulta las reservas por fecha y estado, las cancela y marca como atendidas las que ya terminaron.
+
+**No funcionales**
+- RNF1. Los datos se guardan en Cloud Firestore y se protegen con reglas de acceso por rol y propiedad.
+- RNF2. La interfaz se adapta a móvil y escritorio y se puede usar con teclado.
+- RNF3. Los formularios validan los campos y muestran mensajes de error, éxito y listas vacías.
+- RNF4. Las fechas usan la zona horaria del negocio (America/Guayaquil).
+
+## Flujo de reserva
+1. El visitante entra a **Tarifas** y elige una (por ejemplo, "Estacionamiento 1 hora").
+2. En el **detalle** ve las plazas compatibles y pulsa *Consultar disponibilidad y reservar*.
+3. **Elige la fecha** y **la plaza**; la aplicación muestra los horarios **libres**, **ocupados** y **pasados**.
+4. **Elige un horario libre.** Si no tiene sesión, se le pide **ingresar** o **crear una cuenta**.
+5. **Escribe la placa** y **confirma**. El sistema vuelve a consultar Firestore y valida las reglas; si el horario se ocupó, rechaza la reserva.
+6. La reserva se guarda como **CONFIRMADA** y aparece en **Mis reservas**.
+7. El cliente puede **cancelarla antes de su inicio**; el horario queda libre otra vez.
+8. El administrador la ve en **Administración → Reservas** y, cuando termina, la **marca como atendida**.
+
 ## Regla de negocio central
 Una plaza no puede tener dos reservas activas con horarios superpuestos.
 Hay solapamiento cuando `nuevoInicio < finExistente && nuevoFin > inicioExistente`.
