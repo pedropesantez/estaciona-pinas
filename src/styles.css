@@ -42,6 +42,7 @@ img { max-width: 100%; height: auto; }
 .cabecera-interna { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem 0; }
 .marca { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-size: 1.3rem; }
 .marca strong { color: var(--amarillo); }
+.marca img { height: 52px; width: auto; background: #fff; border-radius: 40px; padding: 3px; }
 .menu-boton { background: transparent; color: #fff; border: 1px solid #fff; border-radius: 8px; padding: .4rem .8rem; font: inherit; cursor: pointer; }
 .menu { display: none; width: 100%; flex-direction: column; gap: .5rem; padding: .5rem 0; }
 .menu.abierto { display: flex; }
