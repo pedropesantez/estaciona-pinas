@@ -76,7 +76,7 @@ npm run build    # compilación de producción
 ```
 
 ## Configuración de Firebase
-1. Crear un proyecto y una app web; copiar la configuración en `src/environments/environment.ts`.
+1. Crear un proyecto y una app web. Usar `src/environments/environment.example.ts` como plantilla: copiar sus valores en `src/environments/environment.ts` y reemplazarlos por la configuración de la app web.
 2. Authentication → activar **Correo/contraseña**.
 3. Firestore Database → crear la base de datos.
 4. Publicar `firestore.rules` (consola → Reglas, o `firebase deploy --only firestore:rules`).
