@@ -5,7 +5,7 @@
       <h1>Reserva tu estacionamiento sin vueltas ni filas</h1>
       <p class="lead">Consulta las tarifas, revisa qué plazas están libres y confirma tu reserva en pocos pasos.</p>
       <div class="acciones">
-        <a routerLink="/tarifas" class="btn btn-primario">Ver tarifas</a>
+        <a routerLink="/tarifas" class="btn btn-primario">Reservar estacionamiento</a>
         @if (auth.iniciado() && !auth.autenticado()) {
           <a routerLink="/registro" class="btn btn-secundario">Crear cuenta</a>
         }
