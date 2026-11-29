@@ -103,9 +103,9 @@ Capturas de los flujos principales de la aplicación. Están en la carpeta [`doc
 ## Uso de inteligencia artificial
 - **Herramienta:** Claude (Anthropic).
 - **Finalidad:** apoyo en el diseño de la solución y en la generación de código base.
-- **Partes asistidas:** [indicar: estructura Angular, servicios de Firebase, reglas de Firestore, prototipo, README, ...].
+- **Partes asistidas:** estructura del proyecto Angular, servicios de acceso a Firebase, reglas de reserva y de solapamiento, reglas de Firestore, prototipo HTML/CSS/JS y redacción del README.
 - **Tipo de ayuda:** generación de borradores de código y explicación de conceptos.
-- **Verificaciones realizadas:** [indicar lo que el equipo hizo: pruebas manuales, lectura y adaptación del código, pruebas en Firebase, ...].
+- **Verificaciones realizadas:** el equipo leyó y adaptó el código, publicó las reglas en Firebase, probó manualmente los flujos de visitante, cliente y administrador con cuentas ficticias, comprobó el rechazo de horarios ocupados y la liberación al cancelar.
 - Todo el código fue revisado, ejecutado y comprendido por el equipo, que puede explicarlo en la sustentación.
 
 ## Control de versiones
