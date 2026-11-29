@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+<rect width="100%" height="100%" fill="#fafafa"/>
+<text x="20" y="32" font-size="18" font-weight="bold" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#111">Boceto 7 · Administración (/admin/reservas · servicios · plazas)</text>
+<rect x="20" y="50" width="860" height="630" rx="8" fill="#fff" stroke="#333" stroke-width="2"/>
+<rect x="20" y="50" width="860" height="56" rx="8" fill="#e6e6e6" stroke="#333" stroke-width="2"/>
+<rect x="40" y="62" width="30" height="32" rx="4" fill="#f3f3f3" stroke="#333" stroke-width="1.6"/>
+<line x1="40" y1="62" x2="70" y2="94" stroke="#bbb" stroke-width="1.4"/>
+<line x1="70" y1="62" x2="40" y2="94" stroke="#bbb" stroke-width="1.4"/>
+<text x="80" y="84" font-size="17" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">EstacionaPiñas</text>
+<rect x="730" y="64" width="110" height="28" rx="6" fill="#d9d9d9" stroke="#333" stroke-width="1.6"/>
+<text x="785" y="83" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle" font-weight="bold">Cerrar sesión</text>
+<rect x="586" y="66" width="124" height="24" rx="5" fill="none" stroke="#333" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="592" y="83" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start">Administración</text>
+<text x="510" y="83" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start">Tarifas</text>
+<text x="436" y="83" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start">Inicio</text>
+<rect x="20" y="644" width="860" height="36" rx="8" fill="#e6e6e6" stroke="#333" stroke-width="1.6"/>
+<text x="450" y="667" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#555" text-anchor="middle">Pie: EstacionaPiñas · Proyecto académico · Datos ficticios</text>
+<text x="50" y="150" font-size="22" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Administración</text>
+<rect x="50" y="168" width="185" height="30" rx="6" fill="#d9d9d9" stroke="#333" stroke-width="1.6"/>
+<text x="142.5" y="188" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle" font-weight="bold">Reservas</text>
+<rect x="250" y="168" width="185" height="30" rx="6" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<text x="342.5" y="188" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle">Servicios y tarifas</text>
+<rect x="450" y="168" width="185" height="30" rx="6" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<text x="542.5" y="188" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle">Plazas y disponibilidad</text>
+<text x="660" y="188" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#777" text-anchor="start">↳ pestañas = 3 rutas hijas</text>
+<text x="50" y="240" font-size="17" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Reservas</text>
+<text x="50" y="262" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Fecha</text>
+<rect x="50" y="270" width="180" height="32" rx="4" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<text x="60" y="291" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#999" text-anchor="start">dd/mm/aaaa</text>
+<text x="250" y="262" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Estado</text>
+<rect x="250" y="270" width="180" height="32" rx="4" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<text x="260" y="291" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#999" text-anchor="start">Todos ▾</text>
+<rect x="450" y="270" width="110" height="32" rx="6" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<text x="505" y="291" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle">Actualizar</text>
+<rect x="50" y="325" width="800" height="150" rx="2" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<rect x="50" y="325" width="800" height="30" rx="2" fill="#e9e9e9" stroke="#333" stroke-width="1.6"/>
+<text x="58" y="345" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Fecha</text>
+<text x="172.28571428571428" y="345" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Horario</text>
+<line x1="164.28571428571428" y1="325" x2="164.28571428571428" y2="475" stroke="#ccc" stroke-width="1"/>
+<text x="286.57142857142856" y="345" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Cliente</text>
+<line x1="278.57142857142856" y1="325" x2="278.57142857142856" y2="475" stroke="#ccc" stroke-width="1"/>
+<text x="400.8571428571429" y="345" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Placa</text>
+<line x1="392.8571428571429" y1="325" x2="392.8571428571429" y2="475" stroke="#ccc" stroke-width="1"/>
+<text x="515.1428571428571" y="345" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Plaza</text>
+<line x1="507.14285714285717" y1="325" x2="507.14285714285717" y2="475" stroke="#ccc" stroke-width="1"/>
+<text x="629.4285714285714" y="345" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Estado</text>
+<line x1="621.4285714285714" y1="325" x2="621.4285714285714" y2="475" stroke="#ccc" stroke-width="1"/>
+<text x="743.7142857142858" y="345" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Acciones</text>
+<line x1="735.7142857142858" y1="325" x2="735.7142857142858" y2="475" stroke="#ccc" stroke-width="1"/>
+<line x1="50" y1="355" x2="850" y2="355" stroke="#ccc" stroke-width="1"/>
+<line x1="58" y1="371" x2="130" y2="371" stroke="#bbb" stroke-width="5"/>
+<line x1="172.28571428571428" y1="371" x2="244.28571428571428" y2="371" stroke="#bbb" stroke-width="5"/>
+<line x1="286.57142857142856" y1="371" x2="358.57142857142856" y2="371" stroke="#bbb" stroke-width="5"/>
+<line x1="400.8571428571429" y1="371" x2="472.8571428571429" y2="371" stroke="#bbb" stroke-width="5"/>
+<line x1="515.1428571428571" y1="371" x2="587.1428571428571" y2="371" stroke="#bbb" stroke-width="5"/>
+<line x1="629.4285714285714" y1="371" x2="701.4285714285714" y2="371" stroke="#bbb" stroke-width="5"/>
+<rect x="741.7142857142858" y="361" width="64" height="19" rx="4" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="773.7142857142858" y="374" font-size="10" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle">Atendida</text>
+<rect x="809.7142857142858" y="361" width="64" height="19" rx="4" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="841.7142857142858" y="374" font-size="10" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle">Cancelar</text>
+<line x1="50" y1="385" x2="850" y2="385" stroke="#ccc" stroke-width="1"/>
+<line x1="58" y1="401" x2="130" y2="401" stroke="#bbb" stroke-width="5"/>
+<line x1="172.28571428571428" y1="401" x2="244.28571428571428" y2="401" stroke="#bbb" stroke-width="5"/>
+<line x1="286.57142857142856" y1="401" x2="358.57142857142856" y2="401" stroke="#bbb" stroke-width="5"/>
+<line x1="400.8571428571429" y1="401" x2="472.8571428571429" y2="401" stroke="#bbb" stroke-width="5"/>
+<line x1="515.1428571428571" y1="401" x2="587.1428571428571" y2="401" stroke="#bbb" stroke-width="5"/>
+<line x1="629.4285714285714" y1="401" x2="701.4285714285714" y2="401" stroke="#bbb" stroke-width="5"/>
+<rect x="741.7142857142858" y="391" width="64" height="19" rx="4" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="773.7142857142858" y="404" font-size="10" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle">Atendida</text>
+<rect x="809.7142857142858" y="391" width="64" height="19" rx="4" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="841.7142857142858" y="404" font-size="10" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle">Cancelar</text>
+<line x1="50" y1="415" x2="850" y2="415" stroke="#ccc" stroke-width="1"/>
+<line x1="58" y1="431" x2="130" y2="431" stroke="#bbb" stroke-width="5"/>
+<line x1="172.28571428571428" y1="431" x2="244.28571428571428" y2="431" stroke="#bbb" stroke-width="5"/>
+<line x1="286.57142857142856" y1="431" x2="358.57142857142856" y2="431" stroke="#bbb" stroke-width="5"/>
+<line x1="400.8571428571429" y1="431" x2="472.8571428571429" y2="431" stroke="#bbb" stroke-width="5"/>
+<line x1="515.1428571428571" y1="431" x2="587.1428571428571" y2="431" stroke="#bbb" stroke-width="5"/>
+<line x1="629.4285714285714" y1="431" x2="701.4285714285714" y2="431" stroke="#bbb" stroke-width="5"/>
+<rect x="741.7142857142858" y="421" width="64" height="19" rx="4" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="773.7142857142858" y="434" font-size="10" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle">Atendida</text>
+<rect x="809.7142857142858" y="421" width="64" height="19" rx="4" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="841.7142857142858" y="434" font-size="10" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle">Cancelar</text>
+<line x1="50" y1="445" x2="850" y2="445" stroke="#ccc" stroke-width="1"/>
+<line x1="58" y1="461" x2="130" y2="461" stroke="#bbb" stroke-width="5"/>
+<line x1="172.28571428571428" y1="461" x2="244.28571428571428" y2="461" stroke="#bbb" stroke-width="5"/>
+<line x1="286.57142857142856" y1="461" x2="358.57142857142856" y2="461" stroke="#bbb" stroke-width="5"/>
+<line x1="400.8571428571429" y1="461" x2="472.8571428571429" y2="461" stroke="#bbb" stroke-width="5"/>
+<line x1="515.1428571428571" y1="461" x2="587.1428571428571" y2="461" stroke="#bbb" stroke-width="5"/>
+<line x1="629.4285714285714" y1="461" x2="701.4285714285714" y2="461" stroke="#bbb" stroke-width="5"/>
+<rect x="741.7142857142858" y="451" width="64" height="19" rx="4" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="773.7142857142858" y="464" font-size="10" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle">Atendida</text>
+<rect x="809.7142857142858" y="451" width="64" height="19" rx="4" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="841.7142857142858" y="464" font-size="10" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle">Cancelar</text>
+<text x="50" y="500" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#777" text-anchor="start">↳ "Marcar atendida" solo cuando terminó el intervalo; "Cancelar" pide confirmación</text>
+<rect x="50" y="520" width="800" height="110" rx="8" fill="none" stroke="#333" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="65" y="545" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Servicios y Plazas siguen el mismo esquema:</text>
+<text x="65" y="568" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#555" text-anchor="start">formulario (crear / editar) arriba + tabla con Editar y Activar/Desactivar abajo.</text>
+<text x="65" y="590" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#555" text-anchor="start">Plazas: nombre, zona, apertura, cierre, días de atención y servicios compatibles.</text>
+<text x="65" y="612" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#555" text-anchor="start">Servicios: nombre, descripción, duración, precio y "Cargar datos de demostración".</text>
+</svg>

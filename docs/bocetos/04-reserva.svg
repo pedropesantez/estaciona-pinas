@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+<rect width="100%" height="100%" fill="#fafafa"/>
+<text x="20" y="32" font-size="18" font-weight="bold" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#111">Boceto 4 · Confirmar reserva (/reservar/:id, paso 4)</text>
+<rect x="20" y="50" width="860" height="490" rx="8" fill="#fff" stroke="#333" stroke-width="2"/>
+<rect x="20" y="50" width="860" height="56" rx="8" fill="#e6e6e6" stroke="#333" stroke-width="2"/>
+<rect x="40" y="62" width="30" height="32" rx="4" fill="#f3f3f3" stroke="#333" stroke-width="1.6"/>
+<line x1="40" y1="62" x2="70" y2="94" stroke="#bbb" stroke-width="1.4"/>
+<line x1="70" y1="62" x2="40" y2="94" stroke="#bbb" stroke-width="1.4"/>
+<text x="80" y="84" font-size="17" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">EstacionaPiñas</text>
+<rect x="730" y="64" width="110" height="28" rx="6" fill="#d9d9d9" stroke="#333" stroke-width="1.6"/>
+<text x="785" y="83" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle" font-weight="bold">Cerrar sesión</text>
+<text x="608" y="83" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start">Mis reservas</text>
+<text x="526" y="83" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start">Tarifas</text>
+<text x="452" y="83" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start">Inicio</text>
+<rect x="20" y="504" width="860" height="36" rx="8" fill="#e6e6e6" stroke="#333" stroke-width="1.6"/>
+<text x="450" y="527" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#555" text-anchor="middle">Pie: EstacionaPiñas · Proyecto académico · Datos ficticios</text>
+<text x="50" y="150" font-size="18" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">4. Confirma tu reserva</text>
+<rect x="50" y="170" width="400" height="150" rx="8" fill="#f3f3f3" stroke="#333" stroke-width="1.6"/>
+<text x="65" y="196" font-size="14" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Resumen</text>
+<text x="65" y="222" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start">Tarifa: Estacionamiento 1 hora</text>
+<text x="65" y="242" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start">Plaza: C-01 · Zona Centro</text>
+<text x="65" y="262" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start">Fecha: lun 30 nov 2026</text>
+<text x="65" y="282" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start">Horario: 10:30 – 11:30</text>
+<text x="65" y="302" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start">Valor: $1,00</text>
+<text x="490" y="190" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Placa del vehículo</text>
+<rect x="490" y="198" width="300" height="32" rx="4" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<text x="500" y="219" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#999" text-anchor="start">ABC-1234</text>
+<text x="490" y="260" font-size="11" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#999" text-anchor="start">Mensaje de error si la placa no es válida</text>
+<rect x="490" y="280" width="200" height="38" rx="6" fill="#d9d9d9" stroke="#333" stroke-width="1.6"/>
+<text x="590" y="304" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle" font-weight="bold">Confirmar reserva</text>
+<rect x="50" y="350" width="740" height="90" rx="8" fill="none" stroke="#333" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="65" y="378" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="start" font-weight="bold">Si no hay sesión iniciada (visitante):</text>
+<text x="65" y="402" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#555" text-anchor="start">"Para reservar necesitas una cuenta"</text>
+<rect x="400" y="385" width="100" height="32" rx="6" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<text x="450" y="406" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle">Ingresar</text>
+<rect x="515" y="385" width="120" height="32" rx="6" fill="#d9d9d9" stroke="#333" stroke-width="1.6"/>
+<text x="575" y="406" font-size="13" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#222" text-anchor="middle" font-weight="bold">Crear cuenta</text>
+<text x="50" y="470" font-size="12" font-family="'Segoe Print','Comic Sans MS','Bradley Hand',cursive" fill="#777" text-anchor="start">↳ al confirmar: aviso de éxito y redirige a "Mis reservas"; si el horario se ocupó, aviso de error</text>
+</svg>
