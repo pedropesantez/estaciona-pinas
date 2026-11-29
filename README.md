@@ -72,6 +72,19 @@ Sus credenciales se entregan por el canal privado de la actividad en AVAC y no s
 ## Mapa de navegación
 `/` Inicio · `/tarifas` Catálogo → `/tarifas/:id` Detalle → `/reservar/:id` Reserva · `/ingresar` · `/registro` · `/mis-reservas` (cliente) · `/admin/reservas`, `/admin/servicios`, `/admin/plazas` (administrador).
 
+## Bocetos
+Bocetos de las pantallas principales. Están en [`docs/bocetos`](docs/bocetos).
+
+| Pantalla | Boceto |
+|---|---|
+| Catálogo | ![Catálogo](docs/bocetos/01-catalogo.svg) |
+| Detalle | ![Detalle](docs/bocetos/02-detalle.svg) |
+| Disponibilidad | ![Disponibilidad](docs/bocetos/03-disponibilidad.svg) |
+| Reserva | ![Reserva](docs/bocetos/04-reserva.svg) |
+| Mis reservas | ![Mis reservas](docs/bocetos/05-mis-reservas.svg) |
+| Acceso | ![Acceso](docs/bocetos/06-acceso.svg) |
+| Administración | ![Administración](docs/bocetos/07-administracion.svg) |
+
 ## Modelo de datos (Firestore)
 - `usuarios/{uid}`: nombre, email, telefono, rol, creadoEn.
 - `servicios/{id}`: nombre, descripcion, duracionMin, precio, activo.
@@ -103,7 +116,7 @@ Capturas de los flujos principales de la aplicación. Están en la carpeta [`doc
 ## Uso de inteligencia artificial
 - **Herramienta:** Claude (Anthropic).
 - **Finalidad:** apoyo en el diseño de la solución y en la generación de código base.
-- **Partes asistidas:** estructura del proyecto Angular, servicios de acceso a Firebase, reglas de reserva y de solapamiento, reglas de Firestore, prototipo HTML/CSS/JS y redacción del README.
+- **Partes asistidas:** estructura del proyecto Angular, servicios de acceso a Firebase, reglas de reserva y de solapamiento, reglas de Firestore, prototipo HTML/CSS/JS, redacción del README y bocetos de las pantallas.
 - **Tipo de ayuda:** generación de borradores de código y explicación de conceptos.
 - **Verificaciones realizadas:** el equipo leyó y adaptó el código, publicó las reglas en Firebase, probó manualmente los flujos de visitante, cliente y administrador con cuentas ficticias, comprobó el rechazo de horarios ocupados y la liberación al cancelar.
 - Todo el código fue revisado, ejecutado y comprendido por el equipo, que puede explicarlo en la sustentación.
