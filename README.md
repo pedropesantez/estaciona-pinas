@@ -91,6 +91,19 @@ Con la sesión de administrador, *Servicios y tarifas → Cargar datos de demost
 Existen cuentas ficticias de prueba: un administrador y dos clientes.
 Sus credenciales se entregan por el canal privado de la actividad en AVAC y no se publican en este repositorio.
 
+## Del prototipo HTML a Angular
+**1. Prototipo (`prototipo-html/`).** Primera interfaz en una sola página, hecha con:
+- **HTML semántico:** `header`, `nav`, `main`, secciones para inicio, tarifas, reservar y mis reservas, `form` y `footer`.
+- **CSS adaptable:** diseño para móvil con `@media` para pantallas más anchas y menú desplegable.
+- **JavaScript:** buscador de tarifas, cálculo de horarios cada 30 minutos, regla de solapamiento (`haySolape`), validación de la placa y cancelación. Los datos eran de ejemplo y las reservas se guardaban solo en memoria (se perdían al recargar).
+
+**2. Aplicación Angular (`src/`).** Se conservaron el diseño, los textos y las reglas del prototipo, y se cambió:
+- Cada sección pasó a ser un **componente** con su propia **ruta** (`/tarifas`, `/reservar/:id`, `/mis-reservas`, `/admin`...).
+- Los datos de ejemplo se reemplazaron por **Cloud Firestore**, accedido solo mediante **servicios** (`core/services`).
+- Se agregaron **Firebase Authentication**, roles (cliente y administrador), **guards** de rutas y **reglas de seguridad** de Firestore.
+- Los formularios pasaron a **formularios reactivos** con validaciones y mensajes.
+- Las funciones de fechas y de solapamiento se movieron a `core/utils` (`fecha.util.ts` y `reglas-reserva.ts`) para usarlas en toda la aplicación.
+
 ## Estructura
 - `prototipo-html/`: primera interfaz en HTML, CSS y JavaScript.
 - `src/app/core/`: modelos, utilidades, reglas de reserva, servicios de Firebase y guards.
