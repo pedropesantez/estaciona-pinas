@@ -154,6 +154,10 @@ Capturas de los flujos principales de la aplicación. Están en la carpeta [`doc
 ### Panel de administración
 ![Reservas en administración](docs/evidencias/12-admin-reservas.png)
 
+### Revisión de usabilidad
+Registro de la revisión con una persona ajena al desarrollo y de las mejoras aplicadas: [`docs/usabilidad.md`](docs/usabilidad.md).
+
+
 ## Uso de inteligencia artificial
 - **Herramienta:** Claude (Anthropic).
 - **Finalidad:** apoyo en el diseño de la solución y en la generación de código base.
